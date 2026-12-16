@@ -127,14 +127,44 @@
   #view-products .btn.amber{background:#e3ece5;color:var(--navy);border:1px solid #aebfb2;}
   #view-products .btn.amber:hover{background:#d4e3d8;}
   .brand-jumpnav button{border-color:#bcd3c2;}
-  /* Preview/Print: on-screen green styling only — the printed PDF keeps its own tuned look */
-  @media screen{
-    #view-preview .card{border-top:4px solid var(--blue);}
-    #view-preview .card h2{border-bottom-color:#bcd3c2;}
-    #view-preview table:not(.summary-table) th{background:var(--navy);color:#fff;border-color:var(--navy);}
-    #view-preview table.summary-table th{color:var(--navy);}
-    #view-preview .badge.draft{background:#e3ece5;color:var(--navy);box-shadow:inset 0 0 0 1px #aebfb2;}
-    #view-preview .total-bar{background:var(--blue-light);}
+  /* Preview/Print: SwiftSpec-style paged layout */
+  #previewContent .sheet{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10px;width:277mm;max-width:100%;margin:0 auto 18px;padding:8mm 8mm 6mm;box-shadow:0 2px 10px rgba(0,0,0,.25);box-sizing:border-box;display:flex;flex-direction:column;min-height:190mm;}
+  #previewContent .sheet .sp-body{flex:1;}
+  .sp-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:6px;}
+  .sp-top h1{font-size:20px;margin:0 0 4px;color:#000;border:none;}
+  .sp-logos{display:flex;align-items:flex-end;gap:26px;}
+  .sp-logos .dist{font-size:9px;text-align:right;}
+  .sp-logos img{display:block;}
+  .sp-hdr{background:#e3e3de;border-top:2px solid #999;border-bottom:2px solid #999;padding:3px 4px;margin-bottom:8px;}
+  .sp-hdr table{width:100%;border-collapse:collapse;font-size:10px;}
+  .sp-hdr td{padding:1.5px 4px;vertical-align:top;border:none;}
+  .sp-hdr td.l{font-weight:700;white-space:nowrap;width:1%;}
+  #previewContent .sp-h{font-size:12px;font-weight:700;margin:10px 0 6px;color:#000;}
+  #previewContent table.st{width:100%;border-collapse:collapse;font-size:10px;}
+  #previewContent table.st th{background:#fff;color:#000;font-weight:700;text-align:center;border:none;border-bottom:1px solid #000;padding:2px 4px;white-space:normal;}
+  #previewContent table.st td{border:none;padding:2px 4px;text-align:center;color:#000;}
+  #previewContent table.st td.t,#previewContent table.st th.t{text-align:left;}
+  #previewContent table.st td.r,#previewContent table.st th.r{text-align:right;}
+  #previewContent table.st tbody tr:nth-child(odd){background:#e6e6e1;}
+  #previewContent table.st tr.tot td{background:#fff;font-weight:700;}
+  #previewContent table.st td.ut{border-top:1px solid #000;}
+  #previewContent table.cs th.vl,#previewContent table.cs td.vl{border-left:1px solid #000;}
+  #previewContent table.cs th.hd{border-bottom:none;}
+  .sp-pos{background:#e3e3de;border-top:1px solid #999;border-bottom:1px solid #999;padding:3px 6px;margin-bottom:6px;font-size:10px;}
+  .sp-pos .rw{display:flex;justify-content:space-between;}
+  .sp-pos .sp{margin-top:3px;display:flex;gap:8px;}
+  .sp-note{text-align:right;font-size:9px;margin:4px 0 8px;}
+  .sp-disc{font-size:8.5px;line-height:1.25;margin-top:10px;}
+  .sp-foot{display:flex;justify-content:space-between;font-size:11px;margin-top:6px;}
+  .sp-cover-img{flex:1;display:flex;align-items:center;justify-content:center;}
+  @media print{
+    #previewContent .sheet{box-shadow:none;margin:0;padding:0;width:auto;min-height:187mm;page-break-after:always;break-after:page;}
+    #previewContent .sheet:last-child{page-break-after:auto;break-after:auto;}
+    #previewContent table.st,#previewContent table.st th,#previewContent table.st td{font-size:10px;}
+    #previewContent table.st th{white-space:normal !important;font-size:10px;}
+    #previewContent table.st td{white-space:normal !important;}
+    #previewContent table.st tbody tr:nth-child(odd){-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .sp-hdr,.sp-pos{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
   footer.app-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px;}
   .hidden{display:none !important;}
@@ -296,6 +326,11 @@
       <div class="field"><label>Currency</label><input id="f_currency" placeholder="e.g. USD, MYR"></div>
     </div>
     <div class="row">
+      <div class="field"><label>Contact Person</label><input id="f_contact" placeholder="Customer contact"></div>
+      <div class="field"><label>Expiry Date</label><input id="f_expiry" type="date"></div>
+      <div class="field"><label>Issued By</label><input id="f_issuedby" placeholder="Issuing company"></div>
+    </div>
+    <div class="row">
       <div class="field"><label>Prepared By</label><input id="f_preparedby" placeholder="Name / role"></div>
       <div class="field"><label>Status</label>
         <select id="f_status"><option>Draft</option><option>Completed</option></select>
@@ -343,19 +378,10 @@
   <div class="toolbar no-print">
     <button class="btn secondary" id="btnEditFromPreview">✎ Edit</button>
     <button class="btn" id="btnPrint">🖨 Print / Save as PDF</button>
-    <label class="no-print" style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600;">Print Logo:
-      <select id="printLogoSelect" style="padding:8px 10px;">
-        <option value="premission">Premission Power</option>
-        <option value="jotun">Jotun</option>
-      </select>
-    </label>
     <button class="btn secondary" id="btnExportJson">⬇ Export JSON</button>
     <button class="btn secondary" id="btnExportCsv">⬇ Export Coats CSV</button>
     <div class="spacer"></div>
     <button class="btn danger" id="btnDeleteSpec">🗑 Delete Specification</button>
-  </div>
-  <div class="print-only" style="text-align:left;margin-bottom:16px;">
-    <img id="printLogo" style="height:70px;width:auto;" alt="Print logo">
   </div>
   <div id="previewContent"></div>
 </section>
@@ -492,7 +518,7 @@
       title:"", project:"", customer:"", date: todayISO(),
       category:"New Building / New Construction", asset:"Commercial",
       corrosivity:"", durability:"", location:"", reference:"", version:"V01",
-      currency:"", preparedby:"", status:"Draft", remarks:"",
+      currency:"", preparedby:"", contact:"", expiry:"", issuedby:"", status:"Draft", remarks:"",
       positions: [],
       documents: [],
       createdAt: new Date().toISOString(),
@@ -745,6 +771,9 @@
     document.getElementById('f_version').value = s.version;
     document.getElementById('f_currency').value = s.currency;
     document.getElementById('f_preparedby').value = s.preparedby;
+    document.getElementById('f_contact').value = s.contact||'';
+    document.getElementById('f_expiry').value = s.expiry||'';
+    document.getElementById('f_issuedby').value = s.issuedby||'';
     document.getElementById('f_status').value = s.status;
     document.getElementById('f_remarks').value = s.remarks;
     renderPositions();
@@ -765,6 +794,9 @@
     s.version = document.getElementById('f_version').value.trim();
     s.currency = document.getElementById('f_currency').value.trim();
     s.preparedby = document.getElementById('f_preparedby').value.trim();
+    s.contact = document.getElementById('f_contact').value.trim();
+    s.expiry = document.getElementById('f_expiry').value;
+    s.issuedby = document.getElementById('f_issuedby').value.trim();
     s.status = document.getElementById('f_status').value;
     s.remarks = document.getElementById('f_remarks').value;
     s.updatedAt = new Date().toISOString();
@@ -1215,133 +1247,112 @@
     const thinnerRows = Array.from(thinnerMap.entries()).map(([thinner,total])=>({ product: thinner, consumption: Math.round(total) }));
     return [...productRows, ...thinnerRows];
   }
+  function fmtDMY(iso){ if(!iso) return ''; const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso); return m? `${m[3]}/${m[2]}/${m[1]}` : iso; }
+  const SP_DISCLAIMER = "Any technical advice and/or technical specifications involving Jotun products - created and submitted to a customer by a Jotun approved dealer- are the sole responsibility of the dealer. Drying times and paint consumptions will depend on conditions outside the manufacturer's control. Specified film thickness is in accordance with approvals and/or AF calculations based on sailing parameters. Applying other thicknesses than the specified DFT may result is losing approval or poorer corrosion protection/antifouling performance. For updated product information please check Jotun's web site www.jotun.com";
+  function spHeader(s, withLogos){
+    const e = escapeHtml;
+    return `
+      <div class="sp-top">
+        <h1>Technical specification</h1>
+        <div class="sp-logos">
+          <img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt="">
+          <div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="height:34px;width:auto;margin-left:auto;" alt=""></div>
+        </div>
+      </div>
+      <div class="sp-hdr"><table>
+        <tr><td class="l">Customer:</td><td>${e(s.customer)}</td><td class="l">Contact person:</td><td>${e(s.contact)}</td><td class="l">Expiry date:</td><td>${fmtDMY(s.expiry)}</td></tr>
+        <tr><td class="l">Project title:</td><td>${e(s.project||s.title)}</td><td class="l">Location:</td><td>${e(s.location)}</td><td class="l">Version:</td><td>${e(s.version)}</td></tr>
+        <tr><td class="l">Issued by:</td><td>${e(s.issuedby)}</td><td></td><td></td><td class="l">Prepared by:</td><td>${e(s.preparedby)}</td></tr>
+      </table></div>`;
+  }
+  function spThinnerNo(t){ const m=/(?:No\.?\s*)(\d+)/i.exec(t||''); return m? m[1] : (t||''); }
   function renderPreview(){
     const s = getSpec(currentId); if(!s) return;
     syncCoatsWithProductLibrary(s);
     const el = document.getElementById('previewContent');
-    const productVolumeSummary = buildProductVolumeSummary(s);
-    const areaSummary = buildAreaSummary(s);
-    el.innerHTML = `
-      <div class="card keep-with-next">
-        <h2>${escapeHtml(s.title || '(untitled specification)')}</h2>
-        <div class="row">
-          <div class="field"><label>Project</label><div>${escapeHtml(s.project||'-')}</div></div>
-          <div class="field"><label>Customer</label><div>${escapeHtml(s.customer||'-')}</div></div>
-          <div class="field"><label>Date</label><div>${fmtDate(s.date)}</div></div>
-          <div class="field"><label>Version</label><div>${escapeHtml(s.version||'-')}</div></div>
-        </div>
-        <div class="row">
-          <div class="field"><label>Category of Usage</label><div>${escapeHtml(s.category||'-')}</div></div>
-          <div class="field"><label>Asset Type</label><div>${escapeHtml(s.asset||'-')}</div></div>
-          <div class="field"><label>Corrosivity Category</label><div>${escapeHtml(s.corrosivity||'-')}</div></div>
-          <div class="field"><label>Durability Range</label><div>${escapeHtml(s.durability||'-')}</div></div>
-        </div>
-        <div class="row">
-          <div class="field"><label>Location</label><div>${escapeHtml(s.location||'-')}</div></div>
-          <div class="field"><label>Reference</label><div>${escapeHtml(s.reference||'-')}</div></div>
-          <div class="field"><label>Currency</label><div>${escapeHtml(s.currency||'-')}</div></div>
-          <div class="field"><label>Status</label><div><span class="badge ${s.status==='Completed'?'completed':'draft'}">${s.status}</span></div></div>
-        </div>
-        ${s.remarks? `<div class="field"><label>Remarks</label><div>${escapeHtml(s.remarks).replace(/\n/g,'<br>')}</div></div>`:''}
+    const e = escapeHtml;
+    const vol = buildProductVolumeSummary(s);
+    const area = buildAreaSummary(s);
+    const sheets = [];
+    const sheet = (inner, opts)=>{ const n = sheets.length+1;
+      sheets.push(`<div class="sheet">${opts&&opts.cover?'':spHeader(s)}<div class="sp-body">${inner}</div>${opts&&opts.noDisc?'':`<div class="sp-disc">${SP_DISCLAIMER}</div>`}<div class="sp-foot"><span>${fmtDMY(todayISO())}</span><span>Page: ${n}</span></div></div>`); };
+
+    // Page 1: cover
+    const cover = `
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+        <div><h1 style="font-size:26px;margin:20px 0 6px;border:none;color:#000;">${e(s.title||'(untitled specification)')}</h1>
+        <div style="font-size:19px;font-weight:700;">${e(s.category)}</div></div>
+        <div style="font-size:19px;font-weight:700;">${e(s.asset)}</div>
       </div>
+      <div class="sp-cover-img"></div>
+      <div class="sp-hdr"><table>
+        <tr><td class="l">Customer:</td><td>${e(s.customer)}</td><td class="l">Contact person:</td><td>${e(s.contact)}</td></tr>
+        <tr><td class="l">Project title:</td><td>${e(s.project||s.title)}</td><td class="l">Location:</td><td>${e(s.location)}</td></tr>
+        <tr><td class="l">Issued by:</td><td>${e(s.issuedby)}</td><td></td><td></td></tr>
+      </table></div>`;
+    sheets.push(`<div class="sheet"><div class="sp-top" style="justify-content:flex-end;"><div class="sp-logos"><img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt=""><div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="height:34px;width:auto;margin-left:auto;" alt=""></div></div></div><div class="sp-body">${cover}</div><div class="sp-foot"><span>${fmtDMY(todayISO())}</span><span>Page: 1</span></div></div>`);
 
-      ${areaSummary.rows.length? `
-        <div class="card">
-          <h3>Summary of Total Area</h3>
-          <div class="table-wrap">
-            <table class="summary-table">
-              <thead><tr><th style="text-align:left;">Position</th><th style="width:160px;">Area (m²)</th></tr></thead>
-              <tbody>
-                ${areaSummary.rows.map((r,i)=>`
-                  <tr class="${i%2===1?'zebra':''}">
-                    <td style="text-align:left;">${escapeHtml(r.position)}</td>
-                    <td>${r.area}</td>
-                  </tr>
-                `).join('')}
-                <tr class="summary-total-row">
-                  <td style="font-weight:700;text-align:right;">Total:</td>
-                  <td style="font-weight:700;border-top:2px solid var(--navy);">${areaSummary.total}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `:''}
+    // Page 2+: summary
+    const areaTbl = area.rows.length? `
+      <div class="sp-h" style="font-size:13px;">Summary</div>
+      <div class="sp-h">The paint specification(s) include(s) the following positions and areas</div>
+      <table class="st"><thead><tr><th class="t">Position</th><th class="r" style="width:120px;">Area (sq.m)</th></tr></thead><tbody>
+        ${area.rows.map(r=>`<tr><td class="t">${e(r.position)}</td><td class="r">${r.area}</td></tr>`).join('')}
+        <tr class="tot"><td class="r">Total:</td><td class="r ut">${area.total}</td></tr></tbody></table>`:'';
+    const PER_FIRST = Math.max(4, 14 - area.rows.length), PER_NEXT = 22;
+    const rows = vol.rows; const chunks = []; let i = 0;
+    chunks.push(rows.slice(0, PER_FIRST)); i = PER_FIRST;
+    while(i < rows.length){ chunks.push(rows.slice(i, i+PER_NEXT)); i += PER_NEXT; }
+    chunks.forEach((chunk, idx)=>{
+      const last = idx===chunks.length-1;
+      const tbl = `
+        ${idx===0?'<div class="sp-h" style="margin-top:16px;">Summary of products and volumes</div>':''}
+        <table class="st"><thead><tr><th class="t">Product</th><th class="t" style="width:30%;">Color</th><th class="r" style="width:20%;">Consumption (ltr)</th></tr></thead><tbody>
+          ${chunk.map(r=>`<tr><td class="t">${e(r.product)}</td><td class="t">${e(r.color)}</td><td class="r">${r.consumption}</td></tr>`).join('')}
+          ${last?`<tr class="tot"><td></td><td class="r">Total:</td><td class="r ut">${vol.total}</td></tr>`:''}
+        </tbody></table>`;
+      sheet((idx===0?areaTbl:'')+tbl);
+    });
 
-      ${productVolumeSummary.rows.length? `
-        <div class="card">
-          <h3>Summary of Products &amp; Volumes</h3>
-          <div class="table-wrap">
-            <table class="summary-table">
-              <thead><tr><th style="text-align:left;">Product</th><th>Color</th><th style="width:160px;">Consumption (ltr)</th></tr></thead>
-              <tbody>
-                ${productVolumeSummary.rows.map((r,i)=>`
-                  <tr class="${i%2===1?'zebra':''}">
-                    <td style="text-align:left;">${escapeHtml(r.product)}</td>
-                    <td>${escapeHtml(r.color)}</td>
-                    <td>${r.consumption}</td>
-                  </tr>
-                `).join('')}
-                <tr class="summary-total-row">
-                  <td></td>
-                  <td style="font-weight:700;text-align:right;">Total:</td>
-                  <td style="font-weight:700;border-top:2px solid var(--navy);">${productVolumeSummary.total}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+    // Position pages
+    s.positions.forEach((p, pi)=>{
+      const coats = p.coats;
+      const totDft = coats.reduce((sum,c)=> sum + (parseFloat(c.dft)||0), 0);
+      const totCons = coats.reduce((sum,c)=> sum + (Math.round(parseFloat(c.totalConsumption))||0), 0);
+      const rowsHtml = coats.map((c,ci)=>{
+        const dft=parseFloat(c.dft), vs=parseFloat(c.volumeSolids), loss=parseFloat(c.lossPct), theor=parseFloat(c.spreadRateTheor);
+        const wet = (dft>0&&vs>0)? Math.round(dft/vs*100) : '';
+        const pract = (theor>0 && !isNaN(loss))? (theor*(1-loss/100)).toFixed(2) : '';
+        const cons = parseFloat(c.totalConsumption);
+        return `<tr><td>${c.coatNo||ci+1}</td><td class="t">${e(c.product)}</td><td class="t">${e(c.color)}</td><td>100</td><td>${vs||''}</td><td>${isNaN(dft)?'':dft}</td><td>${wet}</td><td>${isNaN(loss)?'':loss}</td><td></td><td></td><td></td><td></td><td></td><td>${e(spThinnerNo(c.thinnerType))}</td><td>${e(c.thinnerMaxPct)}</td><td>${isNaN(theor)?'':theor.toFixed(2)}</td><td>${pract}</td><td class="r">${isNaN(cons)?'':Math.round(cons)}</td></tr>`;
+      }).join('');
+      const isLast = pi===s.positions.length-1;
+      const docs = isLast? `
+        <div class="sp-h" style="font-size:13px;margin-top:16px;">Attachments</div>
+        <div class="sp-h">Images</div>
+        <table class="st" style="width:60%;"><thead><tr><th class="t">Image title</th><th class="t">Image description</th><th class="t">File name</th><th class="t">Image</th></tr></thead><tbody>
+          ${s.documents.map(d=>`<tr><td class="t">${e(d.name)}</td><td class="t">${e(d.type)}</td><td class="t">${e(d.fileName||d.reference)}</td><td></td></tr>`).join('')}
+        </tbody></table>
+        <div class="sp-h" style="font-size:13px;margin-top:16px;">Specification remark</div>
+        <div>${e(s.remarks).replace(/\n/g,'<br>')}</div>`:'';
+      sheet(`
+        <div class="sp-pos">
+          <div class="rw"><span><b>Position:</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${e(p.name)}</span><span><b>Area (sq.m):</b> ${e(p.area)}</span></div>
+          <div class="sp"><b style="white-space:nowrap;">Surface preparation:</b><span>${e(p.surfacePrep).replace(/\n/g,'<br>')}</span></div>
         </div>
-      `:''}
-
-      ${s.positions.map(p=>{
-        const positionProductVolumes = buildPositionProductVolumes(p);
-        return `
-        <div class="card">
-          <h3>${escapeHtml(p.name||'(unnamed position)')}</h3>
-          <div class="row">
-            <div class="field"><label>Area to be Painted</label><div>${escapeHtml(p.area||'-')} m²</div></div>
-            <div class="field"><label>Substrate</label><div>${escapeHtml(p.substrate||'-')}</div></div>
-          </div>
-          ${p.surfacePrep? `<div class="field"><label>Surface Preparation</label><div>${escapeHtml(p.surfacePrep).replace(/\n/g,'<br>')}</div></div>`:''}
-          ${p.remarks? `<div class="field"><label>Remarks</label><div>${escapeHtml(p.remarks).replace(/\n/g,'<br>')}</div></div>`:''}
-          <div class="table-wrap">
-            <table class="coats-table">
-              <thead><tr>${COAT_FIELDS.map(f=>`<th>${f[1]}</th>`).join('')}</tr></thead>
-              <tbody>
-                ${p.coats.map(c=>`<tr>${COAT_FIELDS.map(f=>`<td>${escapeHtml(c[f[0]])||'-'}</td>`).join('')}</tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-          ${positionProductVolumes.length? `
-            <div class="total-bar" style="flex-direction:column;align-items:stretch;gap:4px;">
-              ${positionProductVolumes.map(pv=>`<div>${escapeHtml(pv.product)}: <strong>${pv.consumption} L</strong></div>`).join('')}
-            </div>
-          `:''}
-        </div>
-      `;
-      }).join('')}
-
-      ${s.documents.length? `
-        <div class="card">
-          <h3>Documents &amp; Attachments</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Type</th><th>Name</th><th>Link / Reference</th><th>File</th></tr></thead>
-              <tbody>
-                ${s.documents.map(d=>`
-                  <tr>
-                    <td>${escapeHtml(d.type)}</td>
-                    <td>${escapeHtml(d.name)||'-'}</td>
-                    <td>${d.reference? `<a href="${escapeHtml(d.reference)}" target="_blank" rel="noopener">${escapeHtml(d.reference)}</a>`:'-'}</td>
-                    <td>${d.fileData? `<a href="${d.fileData}" download="${escapeHtml(d.fileName)}">${escapeHtml(d.fileName)}</a>`:'-'}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `:''}
-    `;
+        <div style="font-weight:700;margin-bottom:2px;">My Product List - System no: NA</div>
+        <table class="st cs"><thead>
+          <tr><th rowspan="3">Coat<br>no</th><th rowspan="3" class="vl">Product</th><th rowspan="3" class="vl">Color</th><th rowspan="3" class="vl">Area to<br>paint</th><th rowspan="3" class="vl">Vol.<br>solids</th><th colspan="2" class="vl hd">Filmthickness<br>(µm)</th><th rowspan="3" class="vl">Loss</th><th colspan="5" class="vl hd">Recoating intervals</th><th colspan="2" class="vl hd" rowspan="2" style="vertical-align:middle;">Thinner</th><th colspan="2" rowspan="2" class="vl hd" style="vertical-align:middle;">Spread rate<br>(sq.m/ltr)</th><th rowspan="3" class="vl">Consumption<br>inc. loss</th></tr>
+          <tr><th class="vl hd">Dry<br>Film</th><th class="hd">Wet<br>Film</th><th class="vl hd">5 (°C)</th><th class="hd">10 (°C)</th><th class="hd">15 (°C)</th><th class="hd">23 (°C)</th><th class="hd">40 (°C)</th></tr>
+          <tr><th class="vl">Spec.</th><th>Spec.</th><th class="vl">Min</th><th>Min</th><th>Min</th><th>Min</th><th>Min</th><th class="vl">No.</th><th>Max (%)</th><th class="vl">Theor.</th><th>Pract.</th></tr>
+        </thead><tbody>${rowsHtml}
+          <tr class="tot"><td colspan="4"></td><td class="r">Total:</td><td class="ut">${totDft||''}</td><td colspan="9"></td><td class="r" colspan="2">Total:</td><td class="ut r">${totCons}</td></tr>
+        </tbody></table>
+        <div class="sp-note">* please refer to the relevant technical datasheets for recoating and curing conditions</div>
+        <div style="margin-top:6px;"><b>Remarks:</b> ${e(p.remarks).replace(/\n/g,'<br>')}</div>
+        ${docs}`);
+    });
+    el.innerHTML = sheets.join('');
   }
 
   // ---------- PRODUCT LIBRARY ----------
