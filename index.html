@@ -137,7 +137,7 @@
   .sp-logos img{display:block;}
   .sp-hdr{background:#e3e3de;border-top:2px solid #999;border-bottom:2px solid #999;padding:3px 4px;margin-bottom:8px;}
   .sp-hdr table{width:100%;border-collapse:collapse;font-size:10px;}
-  .sp-hdr td{padding:1.5px 4px;vertical-align:top;border:none;}
+  .sp-hdr td{padding:1.5px 4px;vertical-align:top;border:none;text-align:left;}
   .sp-hdr td.l{font-weight:700;white-space:nowrap;width:1%;}
   #previewContent .sp-h{font-size:12px;font-weight:700;margin:10px 0 6px;color:#000;}
   #previewContent table.st{width:100%;border-collapse:collapse;font-size:10px;}
@@ -157,6 +157,7 @@
   .sp-disc{font-size:8.5px;line-height:1.25;margin-top:10px;}
   .sp-foot{display:flex;justify-content:space-between;font-size:11px;margin-top:6px;}
   .sp-cover-img{flex:1;display:flex;align-items:center;justify-content:center;}
+  #previewContent .sheet .sp-body.cov{display:flex;flex-direction:column;}
   @media print{
     #previewContent .sheet{box-shadow:none;margin:0;padding:0;width:auto;min-height:187mm;page-break-after:always;break-after:page;}
     #previewContent .sheet:last-child{page-break-after:auto;break-after:auto;}
@@ -1200,7 +1201,7 @@
         const consumption = parseFloat(c.totalConsumption);
         if(c.product && consumption>0){
           const key = `${c.product}||${c.color||''}`;
-          productMap.set(key, (productMap.get(key)||0) + consumption);
+          productMap.set(key, (productMap.get(key)||0) + Math.round(consumption));
         }
         const thinnerConsumption = parseFloat(c.totalThinnerConsumption);
         if(c.thinnerType && thinnerConsumption>0){
@@ -1236,7 +1237,7 @@
     p.coats.forEach(c=>{
       const consumption = parseFloat(c.totalConsumption);
       if(c.product && consumption>0){
-        productMap.set(c.product, (productMap.get(c.product)||0) + consumption);
+        productMap.set(c.product, (productMap.get(c.product)||0) + Math.round(consumption));
       }
       const thinnerConsumption = parseFloat(c.totalThinnerConsumption);
       if(c.thinnerType && thinnerConsumption>0){
@@ -1256,7 +1257,7 @@
         <h1>Technical specification</h1>
         <div class="sp-logos">
           <img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt="">
-          <div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="height:34px;width:auto;margin-left:auto;" alt=""></div>
+          <div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="height:64px;width:auto;margin:-12px 0 -12px auto;" alt=""></div>
         </div>
       </div>
       <div class="sp-hdr"><table>
@@ -1290,7 +1291,7 @@
         <tr><td class="l">Project title:</td><td>${e(s.project||s.title)}</td><td class="l">Location:</td><td>${e(s.location)}</td></tr>
         <tr><td class="l">Issued by:</td><td>${e(s.issuedby)}</td><td></td><td></td></tr>
       </table></div>`;
-    sheets.push(`<div class="sheet"><div class="sp-top" style="justify-content:flex-end;"><div class="sp-logos"><img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt=""><div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="height:34px;width:auto;margin-left:auto;" alt=""></div></div></div><div class="sp-body">${cover}</div><div class="sp-foot"><span>${fmtDMY(todayISO())}</span><span>Page: 1</span></div></div>`);
+    sheets.push(`<div class="sheet"><div class="sp-top" style="justify-content:flex-end;"><div class="sp-logos"><img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt=""><div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="height:64px;width:auto;margin:-12px 0 -12px auto;" alt=""></div></div></div><div class="sp-body cov">${cover}</div><div class="sp-foot"><span>${fmtDMY(todayISO())}</span><span>Page: 1</span></div></div>`);
 
     // Page 2+: summary
     const areaTbl = area.rows.length? `
