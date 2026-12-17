@@ -1351,7 +1351,7 @@
         </tbody></table>
         <div class="sp-note">* please refer to the relevant technical datasheets for recoating and curing conditions</div>
         <div style="margin-top:6px;"><b>Remarks:</b> ${e(p.remarks).replace(/\n/g,'<br>')}</div>
-        ${docs}`);
+        ${docs}`, {noDisc:isLast});
     });
     el.innerHTML = sheets.join('');
   }
