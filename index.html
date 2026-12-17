@@ -1501,7 +1501,7 @@
   }
   function spLogos(){
     const jotun = getPrintLogoChoice()==="both"
-      ? `<div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="display:block;width:92px;height:30px;object-fit:cover;margin-left:auto;" alt="Jotun"></div>`
+      ? `<div><div class="dist">Authorised distributor of:</div><div style="position:relative;overflow:hidden;width:107px;height:31px;margin:0 0 1.5px auto;"><img src="${PRINT_LOGOS.jotun}" style="position:absolute;width:118.5px;height:118.5px;max-width:none;left:-5.9px;top:-43.6px;" alt="Jotun"></div></div>`
       : '';
     return `<div class="sp-logos"><img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt="Premission Power">${jotun}</div>`;
   }
