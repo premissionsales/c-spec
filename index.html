@@ -327,7 +327,7 @@
     </div>
     <div class="row">
       <div class="field"><label>Contact Person</label><input id="f_contact" placeholder="Customer contact"></div>
-      <div class="field"><label>Expiry Date</label><input id="f_expiry" type="date"></div>
+      <div class="field"><label>Expiry Date (3 months from creation)</label><input id="f_expiry" type="date" readonly></div>
       <div class="field"><label>Issued By</label><input id="f_issuedby" placeholder="Issuing company"></div>
     </div>
     <div class="row">
@@ -780,7 +780,7 @@
     document.getElementById('f_currency').value = s.currency;
     document.getElementById('f_preparedby').value = s.preparedby;
     document.getElementById('f_contact').value = s.contact||'';
-    document.getElementById('f_expiry').value = s.expiry||'';
+    document.getElementById('f_expiry').value = expiryFor(s);
     document.getElementById('f_issuedby').value = s.issuedby||'';
     document.getElementById('f_status').value = s.status;
     document.getElementById('f_remarks').value = s.remarks;
@@ -803,7 +803,7 @@
     s.currency = document.getElementById('f_currency').value.trim();
     s.preparedby = document.getElementById('f_preparedby').value.trim();
     s.contact = document.getElementById('f_contact').value.trim();
-    s.expiry = document.getElementById('f_expiry').value;
+    s.expiry = expiryFor(s);
     s.issuedby = document.getElementById('f_issuedby').value.trim();
     s.status = document.getElementById('f_status').value;
     s.remarks = document.getElementById('f_remarks').value;
@@ -1255,6 +1255,13 @@
     const thinnerRows = Array.from(thinnerMap.entries()).map(([thinner,total])=>({ product: thinner, consumption: Math.round(total) }));
     return [...productRows, ...thinnerRows];
   }
+  // Expiry is 3 months after the spec was created; month ends are clamped (30 Nov -> 28 Feb).
+  function expiryFor(s){
+    const c = new Date(s.createdAt || Date.now());
+    const last = new Date(c.getFullYear(), c.getMonth()+4, 0).getDate();
+    const d = new Date(c.getFullYear(), c.getMonth()+3, Math.min(c.getDate(), last));
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
   function fmtDMY(iso){ if(!iso) return ''; const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso); return m? `${m[3]}/${m[2]}/${m[1]}` : iso; }
   function spHeader(s, withLogos){
     const e = escapeHtml;
@@ -1264,7 +1271,7 @@
         ${spLogos()}
       </div>
       <div class="sp-hdr"><table>
-        <tr><td class="l">Customer:</td><td>${e(s.customer)}</td><td class="l">Contact person:</td><td>${e(s.contact)}</td><td class="l">Expiry date:</td><td>${fmtDMY(s.expiry)}</td></tr>
+        <tr><td class="l">Customer:</td><td>${e(s.customer)}</td><td class="l">Contact person:</td><td>${e(s.contact)}</td><td class="l">Expiry date:</td><td>${fmtDMY(expiryFor(s))}</td></tr>
         <tr><td class="l">Project title:</td><td>${e(s.project||s.title)}</td><td class="l">Location:</td><td>${e(s.location)}</td><td class="l">Version:</td><td>${e(s.version)}</td></tr>
         <tr><td class="l">Issued by:</td><td>${e(s.issuedby)}</td><td></td><td></td><td class="l">Prepared by:</td><td>${e(s.preparedby)}</td></tr>
       </table></div>`;
