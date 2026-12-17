@@ -482,8 +482,10 @@
   const confirmOkBtn = document.getElementById('confirmOkBtn');
   const confirmCancelBtn = document.getElementById('confirmCancelBtn');
   let confirmResolver = null;
-  function confirmModal(message){
+  function confirmModal(message, okLabel, okClass){
     confirmMessage.textContent = message;
+    confirmOkBtn.textContent = okLabel || 'Delete';
+    confirmOkBtn.className = okClass || 'btn danger';
     confirmOverlay.classList.remove('hidden');
     return new Promise(resolve=>{ confirmResolver = resolve; });
   }
@@ -682,7 +684,7 @@
         const incomingSpecs = Array.isArray(data.specs) ? data.specs : [];
         const incomingProducts = Array.isArray(data.products) ? data.products : [];
         if(incomingSpecs.length===0 && incomingProducts.length===0){ alert('No specs or products found in this file.'); return; }
-        const ok = await confirmModal(`Import ${incomingSpecs.length} specification(s) and ${incomingProducts.length} product(s)? These will be added to what you already have (existing items are kept, not replaced).`);
+        const ok = await confirmModal(`Import ${incomingSpecs.length} specification(s) and ${incomingProducts.length} product(s)? These will be added to what you already have (existing items are kept, not replaced).`, 'Import', 'btn');
         if(!ok) return;
         incomingSpecs.forEach(sp=>{ sp.id = uid(); specs.push(sp); });
         incomingProducts.forEach(p=>{ p.id = uid(); products.push(p); });
