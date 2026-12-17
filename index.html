@@ -153,6 +153,8 @@
   .sp-pos{background:#e3e3de;border-top:1px solid #999;border-bottom:1px solid #999;padding:3px 6px;margin-bottom:6px;font-size:10px;}
   .sp-pos .rw{display:flex;justify-content:space-between;}
   .sp-pos .sp{margin-top:3px;display:flex;gap:8px;}
+  .sp-pos .rw .sp{margin-top:0;}
+  .sp-pos .k{flex:0 0 110px;white-space:nowrap;}
   .sp-note{text-align:right;font-size:9px;margin:4px 0 8px;}
   .sp-foot{display:flex;justify-content:space-between;font-size:11px;margin-top:6px;}
   .sp-cover-img{flex:1;display:flex;align-items:center;justify-content:center;}
@@ -1351,8 +1353,8 @@
         <div>${e(s.remarks).replace(/\n/g,'<br>')}</div>`:'';
       sheet(`
         <div class="sp-pos">
-          <div class="rw"><span><b>Position:</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${e(p.name)}</span><span><b>Area (sq.m):</b> ${e(p.area)}</span></div>
-          <div class="sp"><b style="white-space:nowrap;">Surface preparation:</b><span>${e(p.surfacePrep).replace(/\n/g,'<br>')}</span></div>
+          <div class="rw"><span class="sp"><b class="k">Position:</b><span>${e(p.name)}</span></span><span><b>Area (sq.m):</b> ${e(p.area)}</span></div>
+          <div class="sp"><b class="k">Surface preparation:</b><span>${e(p.surfacePrep).replace(/\n/g,'<br>')}</span></div>
         </div>
         <div style="font-weight:700;margin-bottom:2px;">My Product List - System no: NA</div>
         <table class="st cs"><thead>
