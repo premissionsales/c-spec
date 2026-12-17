@@ -1257,7 +1257,7 @@
         <h1>Technical specification</h1>
         <div class="sp-logos">
           <img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt="">
-          <div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="height:64px;width:auto;margin:-12px 0 -12px auto;" alt=""></div>
+          <div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="display:block;width:92px;height:30px;object-fit:cover;margin-left:auto;" alt=""></div>
         </div>
       </div>
       <div class="sp-hdr"><table>
@@ -1291,7 +1291,7 @@
         <tr><td class="l">Project title:</td><td>${e(s.project||s.title)}</td><td class="l">Location:</td><td>${e(s.location)}</td></tr>
         <tr><td class="l">Issued by:</td><td>${e(s.issuedby)}</td><td></td><td></td></tr>
       </table></div>`;
-    sheets.push(`<div class="sheet"><div class="sp-top" style="justify-content:flex-end;"><div class="sp-logos"><img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt=""><div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="height:64px;width:auto;margin:-12px 0 -12px auto;" alt=""></div></div></div><div class="sp-body cov">${cover}</div><div class="sp-foot"><span>${fmtDMY(todayISO())}</span><span>Page: 1</span></div></div>`);
+    sheets.push(`<div class="sheet"><div class="sp-top" style="justify-content:flex-end;"><div class="sp-logos"><img src="${PRINT_LOGOS.premission}" style="height:34px;width:auto;" alt=""><div><div class="dist">Authorised distributor of:</div><img src="${PRINT_LOGOS.jotun}" style="display:block;width:92px;height:30px;object-fit:cover;margin-left:auto;" alt=""></div></div></div><div class="sp-body cov">${cover}</div><div class="sp-foot"><span>${fmtDMY(todayISO())}</span><span>Page: 1</span></div></div>`);
 
     // Page 2+: summary
     const areaTbl = area.rows.length? `
