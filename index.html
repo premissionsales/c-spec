@@ -139,6 +139,7 @@
   .sp-hdr table{width:100%;border-collapse:collapse;font-size:10px;}
   #previewContent .sp-hdr td{padding:1.5px 4px;vertical-align:top;border:none;text-align:left;}
   .sp-hdr td.l{font-weight:700;white-space:nowrap;width:1%;}
+  #previewContent .sp-hdr td.c{width:14px;text-align:center;font-weight:700;padding-left:2px;padding-right:2px;}
   #previewContent .sp-h{font-size:12px;font-weight:700;margin:10px 0 6px;color:#000;}
   #previewContent table.st{width:100%;border-collapse:collapse;font-size:10px;}
   #previewContent table.st th{background:#fff;color:#000;font-weight:700;text-align:center;border:none;border-bottom:1px solid #000;padding:2px 4px;white-space:normal;}
@@ -1276,9 +1277,9 @@
         ${spLogos()}
       </div>
       <div class="sp-hdr"><table>
-        <tr><td class="l">Customer:</td><td>${e(s.customer)}</td><td class="l">Contact person:</td><td>${e(s.contact)}</td><td class="l">Expiry date:</td><td>${fmtDMY(expiryFor(s))}</td></tr>
-        <tr><td class="l">Project title:</td><td>${e(s.project||s.title)}</td><td class="l">Location:</td><td>${e(s.location)}</td><td class="l">Version:</td><td>${e(s.version)}</td></tr>
-        <tr><td class="l">Issued by:</td><td>${e(s.issuedby)}</td><td></td><td></td><td class="l">Prepared by:</td><td>${e(s.preparedby)}</td></tr>
+        <tr><td class="l">Customer</td><td class="c">:</td><td>${e(s.customer)}</td><td class="l">Contact person</td><td class="c">:</td><td>${e(s.contact)}</td><td class="l">Expiry date</td><td class="c">:</td><td>${fmtDMY(expiryFor(s))}</td></tr>
+        <tr><td class="l">Project title</td><td class="c">:</td><td>${e(s.project||s.title)}</td><td class="l">Location</td><td class="c">:</td><td>${e(s.location)}</td><td class="l">Version</td><td class="c">:</td><td>${e(s.version)}</td></tr>
+        <tr><td class="l">Issued by</td><td class="c">:</td><td>${e(s.issuedby)}</td><td></td><td></td><td></td><td class="l">Prepared by</td><td class="c">:</td><td>${e(s.preparedby)}</td></tr>
       </table></div>`;
   }
   function spThinnerNo(t){ const m=/(?:No\.?\s*)(\d+)/i.exec(t||''); return m? m[1] : (t||''); }
@@ -1302,9 +1303,9 @@
       </div>
       <div class="sp-cover-img"></div>
       <div class="sp-hdr"><table>
-        <tr><td class="l">Customer:</td><td>${e(s.customer)}</td><td class="l">Contact person:</td><td>${e(s.contact)}</td></tr>
-        <tr><td class="l">Project title:</td><td>${e(s.project||s.title)}</td><td class="l">Location:</td><td>${e(s.location)}</td></tr>
-        <tr><td class="l">Issued by:</td><td>${e(s.issuedby)}</td><td></td><td></td></tr>
+        <tr><td class="l">Customer</td><td class="c">:</td><td>${e(s.customer)}</td><td class="l">Contact person</td><td class="c">:</td><td>${e(s.contact)}</td></tr>
+        <tr><td class="l">Project title</td><td class="c">:</td><td>${e(s.project||s.title)}</td><td class="l">Location</td><td class="c">:</td><td>${e(s.location)}</td></tr>
+        <tr><td class="l">Issued by</td><td class="c">:</td><td>${e(s.issuedby)}</td><td></td><td></td><td></td></tr>
       </table></div>`;
     sheets.push(`<div class="sheet"><div class="sp-top" style="justify-content:flex-end;">${spLogos()}</div><div class="sp-body cov">${cover}</div><div class="sp-foot"><span>${fmtDMY(todayISO())}</span><span>Page: 1</span></div></div>`);
 
@@ -1353,8 +1354,8 @@
         <div>${e(s.remarks).replace(/\n/g,'<br>')}</div>`:'';
       sheet(`
         <div class="sp-pos">
-          <div class="rw"><span class="sp"><b class="k">Position:</b><span>${e(p.name)}</span></span><span><b>Area (sq.m):</b> ${e(p.area)}</span></div>
-          <div class="sp"><b class="k">Surface preparation:</b><span>${e(p.surfacePrep).replace(/\n/g,'<br>')}</span></div>
+          <div class="rw"><span class="sp"><b class="k">Position</b><b>:</b><span>${e(p.name)}</span></span><span><b>Area (sq.m):</b> ${e(p.area)}</span></div>
+          <div class="sp"><b class="k">Surface preparation</b><b>:</b><span>${e(p.surfacePrep).replace(/\n/g,'<br>')}</span></div>
         </div>
         <div style="font-weight:700;margin-bottom:2px;">My Product List - System no: NA</div>
         <table class="st cs"><thead>
